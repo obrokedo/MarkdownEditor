@@ -1,0 +1,192 @@
+{
+  "name": "markdown-review",
+  "displayName": "Markdown Review",
+  "description": "Threaded review comments for Markdown files with context-anchored positioning",
+  "version": "0.1.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "markdownReview.createComment",
+        "title": "Add Review Comment",
+        "category": "Markdown Review",
+        "icon": "$(comment-add)"
+      },
+      {
+        "command": "markdownReview.resolveThread",
+        "title": "Mark as Complete",
+        "category": "Markdown Review",
+        "icon": "$(pass-filled)"
+      },
+      {
+        "command": "markdownReview.unresolveThread",
+        "title": "Reopen Thread",
+        "category": "Markdown Review",
+        "icon": "$(issue-reopened)"
+      },
+      {
+        "command": "markdownReview.deleteThread",
+        "title": "Delete Thread",
+        "category": "Markdown Review",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "markdownReview.editComment",
+        "title": "Edit Comment",
+        "category": "Markdown Review",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "markdownReview.saveComment",
+        "title": "Save",
+        "category": "Markdown Review"
+      },
+      {
+        "command": "markdownReview.cancelSaveComment",
+        "title": "Cancel",
+        "category": "Markdown Review"
+      },
+      {
+        "command": "markdownReview.deleteComment",
+        "title": "Delete Comment",
+        "category": "Markdown Review",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "markdownReview.navigateToThread",
+        "title": "Go to Comment",
+        "category": "Markdown Review"
+      },
+      {
+        "command": "markdownReview.refreshTree",
+        "title": "Refresh",
+        "category": "Markdown Review",
+        "icon": "$(refresh)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "markdownReview",
+          "title": "Markdown Review",
+          "icon": "media/activity-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "markdownReview": [
+        {
+          "id": "markdownReviewComments",
+          "name": "Review Comments"
+        }
+      ]
+    },
+    "menus": {
+      "comments/commentThread/context": [
+        {
+          "command": "markdownReview.createComment",
+          "group": "inline"
+        }
+      ],
+      "comments/commentThread/title": [
+        {
+          "command": "markdownReview.resolveThread",
+          "group": "inline@1",
+          "when": "commentThread =~ /open/"
+        },
+        {
+          "command": "markdownReview.unresolveThread",
+          "group": "inline@1",
+          "when": "commentThread =~ /resolved/"
+        },
+        {
+          "command": "markdownReview.deleteThread",
+          "group": "inline@2"
+        }
+      ],
+      "comments/comment/title": [
+        {
+          "command": "markdownReview.editComment",
+          "group": "inline@1",
+          "when": "comment =~ /canEdit/"
+        },
+        {
+          "command": "markdownReview.deleteComment",
+          "group": "inline@2",
+          "when": "comment =~ /canDelete/"
+        }
+      ],
+      "comments/comment/context": [
+        {
+          "command": "markdownReview.saveComment",
+          "group": "inline@1"
+        },
+        {
+          "command": "markdownReview.cancelSaveComment",
+          "group": "inline@2"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "markdownReview.refreshTree",
+          "when": "view == markdownReviewComments",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "markdownReview.resolveThread",
+          "when": "view == markdownReviewComments && viewItem == threadOpen",
+          "group": "inline@1"
+        },
+        {
+          "command": "markdownReview.unresolveThread",
+          "when": "view == markdownReviewComments && viewItem == threadResolved",
+          "group": "inline@1"
+        },
+        {
+          "command": "markdownReview.deleteThread",
+          "when": "view == markdownReviewComments && viewItem =~ /^thread/",
+          "group": "inline@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Markdown Review",
+      "properties": {
+        "markdownReview.anchorContextChars": {
+          "type": "number",
+          "default": 120,
+          "description": "Characters of surrounding text stored as anchor context on each side."
+        },
+        "markdownReview.debounceMs": {
+          "type": "number",
+          "default": 600,
+          "description": "Milliseconds to debounce anchor re-resolution after document edits."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "@vscode/vsce": "^3.7.1",
+    "typescript": "^5.0.0"
+  }
+}
